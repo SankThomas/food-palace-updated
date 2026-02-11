@@ -40,6 +40,12 @@ export default function Home() {
 
       {error && <p className="text-red-500">{error}</p>}
 
+      {meals.length === 0 && (
+        <p className="text-primary">
+          This meal does not exist. Try adjusting your search results
+        </p>
+      )}
+
       <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
         {meals.map((meal, index) => {
           if (index === meals.length - 1) {
